@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List of animation buttons</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;500&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* মূল বডি এবং ব্যাকগ্রাউন্ড */
+        body {
+            background: #e0e5ec;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Lato', sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            color: #353535;
+            font-size: clamp(28px, 7vw, 45px);
+            font-family: "Cormorant Garamond", serif;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-weight: 300;
+            text-align: center;
+            font-size: clamp(14px, 4vw, 17px);
+            color: #676767;
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        /* বাটনগুলোকে লাইন করে সাজানোর জন্য কন্টেইনার */
+        .frame {
+            width: 95%;
+            max-width: 1200px;
+            display: flex;
+            flex-wrap: wrap; /* লাইন শেষ হলে পরের লাইনে যাবে */
+            justify-content: center; /* মাঝখানে থাকবে */
+            align-items: center;
+            gap: 20px; /* প্রতিটি বাটনের মাঝখানের ফাঁকা জায়গা */
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* কমন বাটন স্টাইল (আপনার দেওয়া কোড অনুযায়ী) */
+        .custom-btn {
+            width: 130px;
+            height: 40px;
+            color: #fff;
+            border-radius: 5px;
+            padding: 10px 25px;
+            font-family: 'Lato', sans-serif;
+            font-weight: 500;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 2px 2px 2px 0px rgba(255,255,255,.5),
+                        7px 7px 20px 0px rgba(0,0,0,.1),
+                        4px 4px 5px 0px rgba(0,0,0,.1);
+            outline: none;
+            border: none;
+            -webkit-tap-highlight-color: transparent;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        /* ১ */
+        .btn-1 { background: linear-gradient(0deg, rgba(6,14,131,1) 0%, rgba(12,25,180,1) 100%); }
+        .btn-1:hover { background: linear-gradient(0deg, rgba(0,3,255,1) 0%, rgba(2,126,251,1) 100%); }
+
+        /* ২ */
+        .btn-2 { background: linear-gradient(0deg, rgba(96,9,240,1) 0%, rgba(129,5,240,1) 100%); }
+        .btn-2:hover { box-shadow: 4px 4px 6px 0 rgba(255,255,255,.5), -4px -4px 6px 0 rgba(116, 125, 136, .5), inset -4px -4px 6px 0 rgba(255,255,255,.2), inset 4px 4px 6px 0 rgba(0, 0, 0, .4); }
+
+        /* ৩ */
+        .btn-3 { background: linear-gradient(0deg, rgba(0,172,238,1) 0%, rgba(2,126,251,1) 100%); padding: 0; }
+        .btn-3 span { position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+        .btn-3:before, .btn-3:after { position: absolute; content: ""; right: 0; top: 0; background: rgba(2,126,251,1); transition: all 0.3s ease; }
+        .btn-3:before { height: 0%; width: 2px; }
+        .btn-3:after { width: 0%; height: 2px; }
+        .btn-3:hover { background: transparent; box-shadow: none; }
+        .btn-3:hover:before { height: 100%; }
+        .btn-3:hover:after { width: 100%; }
+        .btn-3 span:hover { color: rgba(2,126,251,1); }
+        .btn-3 span:before, .btn-3 span:after { position: absolute; content: ""; left: 0; bottom: 0; background: rgba(2,126,251,1); transition: all 0.3s ease; }
+        .btn-3 span:before { width: 2px; height: 0%; }
+        .btn-3 span:after { width: 0%; height: 2px; }
+        .btn-3 span:hover:before { height: 100%; }
+        .btn-3 span:hover:after { width: 100%; }
+
+        /* ৪ */
+        .btn-4 { background: linear-gradient(315deg, #4dccc6 0%, #96e4df 74%); padding: 0; }
+        .btn-4:hover { background: linear-gradient(315deg, #89d8d3 0%, #03c8a8 74%); }
+        .btn-4 span { position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+        .btn-4:before, .btn-4:after { position: absolute; content: ""; right: 0; top: 0; box-shadow: 4px 4px 6px 0 rgba(255,255,255,.9), -4px -4px 6px 0 rgba(116, 125, 136, .2); transition: all 0.3s ease; }
+        .btn-4:before { height: 0%; width: 2px; }
+        .btn-4:after { width: 0%; height: 2px; }
+        .btn-4:hover:before { height: 100%; }
+        .btn-4:hover:after { width: 100%; }
+        .btn-4 span:before, .btn-4 span:after { position: absolute; content: ""; left: 0; bottom: 0; box-shadow: 4px 4px 6px 0 rgba(255,255,255,.9), -4px -4px 6px 0 rgba(116, 125, 136, .2); transition: all 0.3s ease; }
+        .btn-4 span:before { width: 2px; height: 0%; }
+        .btn-4 span:after { width: 0%; height: 2px; }
+        .btn-4 span:hover:before { height: 100%; }
+        .btn-4 span:hover:after { width: 100%; }
+
+        /* ৫ */
+        .btn-5 { background: linear-gradient(0deg, rgba(255,27,0,1) 0%, rgba(251,75,2,1) 100%); padding: 0; }
+        .btn-5:hover { color: #f0094a; background: transparent; box-shadow: none; }
+        .btn-5:before, .btn-5:after { content:''; position:absolute; top:0; right:0; height:2px; width:0; background: #f0094a; transition:400ms ease all; }
+        .btn-5:after { right:auto; top:auto; left:0; bottom:0; }
+        .btn-5:hover:before, .btn-5:hover:after { width:100%; transition:800ms ease all; }
+
+        /* ৬ */
+        .btn-6 { background: radial-gradient(circle, rgba(247,150,192,1) 0%, rgba(118,174,241,1) 100%); padding: 0; }
+        .btn-6 span { position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+        .btn-6:hover { background: transparent; color: #76aef1; box-shadow: none; }
+        .btn-6:before, .btn-6:after { position: absolute; content: ""; height: 0%; width: 1px; box-shadow: -1px -1px 20px 0px rgba(255,255,255,1), 4px 4px 5px 0px rgba(0,0,0,.3); }
+        .btn-6:before { right: 0; top: 0; transition: all 500ms ease; }
+        .btn-6:after { left: 0; bottom: 0; transition: all 500ms ease; }
+        .btn-6:hover:before, .btn-6:hover:after { height: 100%; }
+
+        /* ৭ */
+        .btn-7 { background: linear-gradient(0deg, rgba(255,151,0,1) 0%, rgba(251,75,2,1) 100%); padding: 0; }
+        .btn-7 span { position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+        .btn-7:hover { color: rgba(251,75,2,1); background: transparent; }
+        .btn-7:before, .btn-7:after { position: absolute; content: ""; right: 0; bottom: 0; background: rgba(251,75,2,1); transition: all 0.3s ease; }
+        .btn-7:before { height: 0%; width: 2px; }
+        .btn-7:after { width: 0%; height: 2px; }
+        .btn-7:hover:before { height: 100%; }
+        .btn-7:hover:after { width: 100%; }
+
+        /* ৮ */
+        .btn-8 { background: linear-gradient(315deg, #f0ecfc 0%, #c797eb 74%); padding: 0; }
+        .btn-8:hover { background: transparent; color: #c797eb; }
+        .btn-8 span { position: relative; display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+
+        /* ৯ */
+        .btn-9 { border: none; overflow: hidden; }
+        .btn-9:after { position: absolute; content: " "; z-index: -1; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(315deg, #1fd1f9 0%, #b621fe 74%); transition: all 0.3s ease; }
+        .btn-9:hover:after { transform: scale(2) rotate(180deg); }
+
+        /* ১০ */
+        .btn-10 { background: linear-gradient(0deg, rgba(22,9,240,1) 0%, rgba(49,110,244,1) 100%); overflow: hidden; }
+        .btn-10:after { position: absolute; content: " "; top: 0; left: 0; z-index: -1; width: 100%; height: 100%; transition: all 0.3s ease; transform: scale(.1); }
+        .btn-10:hover:after { background: linear-gradient(0deg, rgba(2,126,251,1) 0%, rgba(0,3,255,1)100%); transform: scale(1); }
+
+        /* ১১ */
+        .btn-11 { background: linear-gradient(0deg, rgba(251,33,117,1) 0%, rgba(234,76,137,1) 100%); overflow: hidden; }
+        .btn-11:before { position: absolute; content: ''; top: -180px; left: 0; width: 30px; height: 100%; background-color: #fff; animation: shiny-btn1 3s ease-in-out infinite; }
+        @keyframes shiny-btn1 { 0% { transform: scale(0) rotate(45deg); opacity: 0; } 80% { transform: scale(0) rotate(45deg); opacity: 0.5; } 81% { transform: scale(4) rotate(45deg); opacity: 1; } 100% { transform: scale(50) rotate(45deg); opacity: 0; } }
+
+        /* ১২ */
+        .btn-12 { border:none; box-shadow: none; perspective: 230px; background: none; }
+        .btn-12 span { background: linear-gradient(0deg, rgba(0,172,238,1) 0%, rgba(2,126,251,1) 100%); display: flex; align-items: center; justify-content: center; position: absolute; width: 130px; height: 40px; border-radius: 5px; transition: all .3s; }
+        .btn-12 span:nth-child(1) { transform: rotateX(90deg); transform-origin: 50% 50% -20px; }
+        .btn-12 span:nth-child(2) { transform: rotateX(0deg); transform-origin: 50% 50% -20px; }
+        .btn-12:hover span:nth-child(1) { transform: rotateX(0deg); }
+        .btn-12:hover span:nth-child(2) { transform: rotateX(-90deg); color: transparent; }
+
+        /* ১৩ */
+        .btn-13 { background: linear-gradient(315deg, #89d8d3 0%, #03c8a8 74%); z-index: 1; }
+        .btn-13:after { position: absolute; content: ""; width: 100%; height: 0; bottom: 0; left: 0; z-index: -1; border-radius: 5px; background: linear-gradient(315deg, #4dccc6 0%, #96e4df 74%); transition: all 0.3s ease; }
+        .btn-13:hover:after { top: 0; height: 100%; }
+
+        /* ১৪ */
+        .btn-14 { background: rgb(255,151,0); z-index: 1; }
+        .btn-14:after { position: absolute; content: ""; width: 100%; height: 0; top: 0; left: 0; z-index: -1; border-radius: 5px; background: linear-gradient(315deg, #eaf818 0%, #f6fc9c 74%); transition: all 0.3s ease; }
+        .btn-14:hover:after { top: auto; bottom: 0; height: 100%; }
+
+        /* ১৫ */
+        .btn-15 { background: #b621fe; z-index: 1; }
+        .btn-15:after { position: absolute; content: ""; width: 0; height: 100%; top: 0; right: 0; z-index: -1; background-color: #663dff; border-radius: 5px; transition: all 0.3s ease; }
+        .btn-15:hover:after { left: 0; width: 100%; }
+
+        /* ১৬ */
+        .btn-16 { color: #000; box-shadow: none; border: 1px solid #ccc; }
+        .btn-16:after { position: absolute; content: ""; width: 0; height: 100%; top: 0; left: 0; z-index: -1; box-shadow: -7px -7px 20px 0px #fff, 7px 7px 20px 0px rgba(0,0,0,0.1); transition: all 0.3s ease; }
+        .btn-16:hover:after { left: auto; right: 0; width: 100%; }
+
+        footer {
+            margin-top: 50px;
+            margin-bottom: 20px;
+            font-family: monospace;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>List of animation buttons</h1>
+    <p class="subtitle">Click on the buttons.</p>
+
+    <div class="frame">
+        <button class="custom-btn btn-1">button</button>
+        <button class="custom-btn btn-2">button</button>
+        <button class="custom-btn btn-3"><span>button</span></button>
+        <button class="custom-btn btn-4"><span>button</span></button>
+        <button class="custom-btn btn-5"><span>button</span></button>
+        <button class="custom-btn btn-6"><span>button</span></button>
+        <button class="custom-btn btn-7"><span>button</span></button>
+        <button class="custom-btn btn-8"><span>button</span></button>
+        <button class="custom-btn btn-9">button</button>
+        <button class="custom-btn btn-10">button</button>
+        <button class="custom-btn btn-11">button</button>
+        <button class="custom-btn btn-12"><span>Click!</span><span>button</span></button>
+        <button class="custom-btn btn-13">button</button>
+        <button class="custom-btn btn-14">button</button>
+        <button class="custom-btn btn-15">button</button>
+        <button class="custom-btn btn-16">button</button>
+    </div>
+
+    <footer>Raisul WebArt</footer>
+
+</body>
+</html>
+
